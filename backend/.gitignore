@@ -1,0 +1,34 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.keystore
+node_modules/
+.pnp/
+.pnp.js
+
+
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# VS Code
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Android Studio / IntelliJ / JetBrains
+.idea/
+*.iml
+*.iws
+local.properties
