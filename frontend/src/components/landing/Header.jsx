@@ -133,8 +133,6 @@ const Header = () => (
           </div>
 
           <SpecialThanks />
-
-          
         </div>
       </motion.div>
     </div>

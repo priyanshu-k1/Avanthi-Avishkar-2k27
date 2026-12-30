@@ -7,10 +7,11 @@ import LandingHero from '../landing/LandingHero.jsx'
 import RegistrationForm from '../registration/RegistrationForm.jsx'
 import './landing.css'
 import { ArrowUpRight } from 'lucide-react'
-const PORTFOLIO_URL = 'https://priyanshu-portfolio-v2.vercel.app/'
 const LandingPage = () => {
   const [paused, setPaused] = useState(false)
   const [hasResults, setHasResults] = useState(false)
+  const PORTFOLIO_URL = 'https://priyanshu-portfolio-v2.vercel.app/'
+
 
   useEffect(() => {
     const controller = new AbortController()
@@ -38,21 +39,20 @@ const LandingPage = () => {
           </Link>
         )}
       </main>
-      <footer className="flex flex-col gap-3 border-t border-line pt-5 text-small text-muted sm:flex-row sm:items-center sm:justify-between bg-canvas p-5">
-            <p>© {new Date().getFullYear()} Avanthi PG College Dilsukhnagar</p>
-            <a
-              href={PORTFOLIO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex min-h-11 items-center gap-2 self-start rounded-full border border-line-strong px-5 text-ink transition-colors hover:border-primary hover:bg-primary hover:text-canvas sm:self-auto"
-            >
-              Developed by Priyanshu Kumar
-              <ArrowUpRight
-                className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              />
-            </a>
-          </footer>
+      <footer className="flex flex-col items-center gap-3 border-t border-line bg-canvas p-5 text-center text-small text-muted sm:flex-row sm:justify-between sm:text-left">
+        <p>© {new Date().getFullYear()} Avanthi PG College Dilsukhnagar</p>
+        <a
+          href={PORTFOLIO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong px-5 text-ink transition-colors hover:border-primary hover:bg-primary hover:text-canvas">
+          Developed by Priyanshu Kumar
+          <ArrowUpRight
+            className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            aria-hidden="true"
+          />
+        </a>
+      </footer>
       </div>
   )
 }
