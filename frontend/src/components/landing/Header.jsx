@@ -4,12 +4,12 @@ import { MotionConfig, motion, useAnimationFrame, useMotionValue, useReducedMoti
 import logo from '../../assets/avanthiLogo.webp'
 import { FEST_NAME } from '../../utils/constants'
 
-const COORDINATORS = ['Priyanshu',  'Shreya', 'Prashant', 'Moyeen',
-  "Hari Prasad","Manjuna","Divya","Harshitha","Jahnavi"]
+const COORDINATORS = ['Priyanshu', 'Shreya', 'Prashant', 'Moyeen',
+  'Hari Prasad', 'Manjuna', 'Divya', 'Harshitha', 'Jahnavi']
 
-const SPECIAL_THANKS = ['Pranusha',"Swetha","Mounika",'Jahnavi',"Thanusri",
-   'Sreeja','Sanjana','Harshitha','Shreya',"Zubair","Shiva","Varshini",
-   "Ragini","Sucharitha","Gayathri","Niharika","Raga sri","Thanu sri","Rajesh"]
+const SPECIAL_THANKS = ['Pranusha', 'Swetha', 'Mounika', 'Jahnavi', 'Thanusri',
+  'Sreeja', 'Sanjana', 'Harshitha', 'Shreya', 'Zubair', 'Shiva', 'Varshini',
+  'Ragini', 'Sucharitha', 'Gayathri', 'Niharika', 'Raga sri', 'Thanu sri', 'Rajesh']
 
 const MIN_PILLS = 12
 const LOOP_MS = 20000
@@ -19,16 +19,18 @@ const MARQUEE_NAMES = Array.from(
   () => SPECIAL_THANKS,
 ).flat()
 
-
+const Avatar = ({ name }) => (
+  <span
+    className="grid size-10 place-items-center rounded-full border border-primary bg-canvas font-display font-extrabold text-primary"
+    aria-hidden="true"
+  >
+    {name[0].toUpperCase()}
+  </span>
+)
 
 const ThanksPill = ({ name }) => (
   <li className="flex shrink-0 items-center gap-3 rounded-full border border-line bg-canvas/60 py-2 pr-5 pl-2">
-    <span
-      className="grid size-10 place-items-center rounded-full bg-linear-to-br from-primary to-ink font-display font-extrabold text-canvas"
-      aria-hidden="true"
-    >
-      {name[0].toUpperCase()}
-    </span>
+    <Avatar name={name} />
     <span className="font-semibold whitespace-nowrap">{name}</span>
   </li>
 )
@@ -93,16 +95,16 @@ const Header = () => (
         <div className="pointer-events-none absolute -top-64 -right-48 -z-10 size-144 bg-[radial-gradient(closest-side,rgb(255_87_34/0.4),transparent)]" />
         <div className="pointer-events-none absolute -bottom-72 -left-56 -z-10 size-144 bg-[radial-gradient(closest-side,rgb(255_87_34/0.22),transparent)]" />
         <div className="mt-6 flex justify-center">
-            <div className="flex items-center gap-3">
-              <span className="grid size-14 shrink-0 place-items-center rounded-full bg-ink p-1">
-                <img src={logo} alt="" width="48" height="48" className="size-12 object-contain" />
-              </span>
-              <p className="font-semibold">Avanthi PG College Dilsukhnagar</p>
-            </div>
+          <div className="flex items-center gap-3">
+            <span className="grid size-14 shrink-0 place-items-center rounded-full bg-ink p-1">
+              <img src={logo} alt="" width="48" height="48" className="size-12 object-contain" />
+            </span>
+            <p className="font-semibold">Avanthi PG College Dilsukhnagar</p>
+          </div>
         </div>
         <div className="flex flex-col gap-10 p-6 sm:p-10 lg:p-14 -mt-10">
-          <p className="text-center text-balance bg-linear-to-r from-ink via-primary to-primary bg-clip-text font-display text-[clamp(2.25rem,6vw,4.5rem)] leading-none font-extrabold tracking-tight text-transparent">
-            {FEST_NAME} 2K27
+          <p className="text-center text-balance font-display text-[clamp(2.25rem,6vw,4.5rem)] leading-none font-extrabold tracking-tight text-ink">
+            {FEST_NAME} <span className="text-primary">2K27</span>
           </p>
           <div className="flex flex-col gap-5">
             <h2 className="text-center text-h2">Meet the coordinators</h2>
@@ -117,12 +119,7 @@ const Header = () => (
                   whileHover={{ y: -4 }}
                   className="flex items-center gap-3 rounded-full border border-line bg-canvas/60 py-2 pr-5 pl-2 backdrop-blur-[12px]"
                 >
-                  <span
-                    className="grid size-10 place-items-center rounded-full bg-linear-to-br from-primary to-ink font-display font-extrabold text-canvas"
-                    aria-hidden="true"
-                  >
-                    {name[0]}
-                  </span>
+                  <Avatar name={name} />
                   <span className="font-semibold">{name}</span>
                 </motion.li>
               ))}
