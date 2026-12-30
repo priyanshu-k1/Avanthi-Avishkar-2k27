@@ -28,7 +28,10 @@ const EventOption = ({ event, checked, onToggle }) => (
         ))}
       </span>
       {event.registration_deadline && (
-        <span className="meta">Closes {formatDateTime(event.registration_deadline)}</span>
+        <span className="meta color-control"
+        style={{ color: 'red' }}>
+          Closes {formatDateTime(event.registration_deadline)}
+        </span>
       )}
       {event.is_full && <span className="tag tag-full self-start">Full</span>}
     </span>
