@@ -1,0 +1,238 @@
+{
+  "name": "Avanthi-Avishkar-2k27",
+  "path": "c:\\Users\\priya\\Desktop\\coding\\Avanthi-Avishkar-2k27",
+  "type": "directory",
+  "children": [
+    {
+      "name": "backend",
+      "type": "folder",
+      "children": [
+        {
+          "name": "configs",
+          "type": "folder",
+          "children": [
+            {
+              "name": "supbase.js",
+              "type": "file"
+            }
+          ]
+        },
+        {
+          "name": "controllers",
+          "type": "folder",
+          "children": [
+            {
+              "name": "event.controller.js",
+              "type": "file"
+            }
+          ]
+        },
+        {
+          "name": "middleware",
+          "type": "folder",
+          "children": [
+            {
+              "name": "auth.middleware.js",
+              "type": "file"
+            },
+            {
+              "name": "validate.middleware.js",
+              "type": "file"
+            }
+          ]
+        },
+        {
+          "name": "routes",
+          "type": "folder",
+          "children": [
+            {
+              "name": "admin.routes.js",
+              "type": "file"
+            },
+            {
+              "name": "event.routes.js",
+              "type": "file"
+            }
+          ]
+        },
+        {
+          "name": "services",
+          "type": "folder",
+          "children": [
+            {
+              "name": "event.service.js",
+              "type": "file"
+            }
+          ]
+        },
+        {
+          "name": "utils",
+          "type": "folder",
+          "children": [
+            {
+              "name": "http.js",
+              "type": "file"
+            }
+          ]
+        },
+        {
+          "name": ".gitignore",
+          "type": "file"
+        },
+        {
+          "name": "package-lock.json",
+          "type": "file"
+        },
+        {
+          "name": "package.json",
+          "type": "file"
+        },
+        {
+          "name": "server.js",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "name": "frontend",
+      "type": "folder",
+      "children": [
+        {
+          "name": "public",
+          "type": "folder"
+        },
+        {
+          "name": "src",
+          "type": "folder",
+          "children": [
+            {
+              "name": "assets",
+              "type": "folder",
+              "children": [
+                {
+                  "name": "avanthiLogo.webp",
+                  "type": "file"
+                }
+              ]
+            },
+            {
+              "name": "components",
+              "type": "folder",
+              "children": [
+                {
+                  "name": "UI",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "LoadingBackdrop.jsx",
+                      "type": "file"
+                    },
+                    {
+                      "name": "ProtectedRoute.jsx",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "pages",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "AdminLoginPage.jsx",
+                      "type": "file"
+                    },
+                    {
+                      "name": "AdminPage.jsx",
+                      "type": "file"
+                    },
+                    {
+                      "name": "LandingPage.jsx",
+                      "type": "file"
+                    },
+                    {
+                      "name": "LoadingPage.jsx",
+                      "type": "file"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "utils",
+              "type": "folder",
+              "children": [
+                {
+                  "name": "constants.js",
+                  "type": "file"
+                },
+                {
+                  "name": "supabase.js",
+                  "type": "file"
+                }
+              ]
+            },
+            {
+              "name": "App.css",
+              "type": "file"
+            },
+            {
+              "name": "App.jsx",
+              "type": "file"
+            },
+            {
+              "name": "main.jsx",
+              "type": "file"
+            }
+          ]
+        },
+        {
+          "name": ".gitignore",
+          "type": "file"
+        },
+        {
+          "name": "README.md",
+          "type": "file"
+        },
+        {
+          "name": "eslint.config.js",
+          "type": "file"
+        },
+        {
+          "name": "index.html",
+          "type": "file"
+        },
+        {
+          "name": "package-lock.json",
+          "type": "file"
+        },
+        {
+          "name": "package.json",
+          "type": "file"
+        },
+        {
+          "name": "vercel.json",
+          "type": "file"
+        },
+        {
+          "name": "vite.config.js",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "name": "README.md",
+      "type": "file"
+    },
+    {
+      "name": "file-struct-1.json",
+      "type": "file"
+    }
+  ],
+  "metadata": {
+    "generated": "2026-12-30T01:58:35.227Z",
+    "generator": "FileTree Pro Extension",
+    "version": "0.2.0",
+    "showIcons": false,
+    "maxDepth": 15
+  }
+}
