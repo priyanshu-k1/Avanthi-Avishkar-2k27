@@ -1,6 +1,14 @@
 import { useEffect, useId, useRef } from 'react'
 
-const ConfirmDialog = ({ title, message, confirmLabel, onConfirm, onCancel }) => {
+const ConfirmDialog = ({
+  title,
+  message,
+  confirmLabel,
+  confirmClassName = 'btn btn-critical btn-admin',
+  cancelLabel = 'Cancel',
+  onConfirm,
+  onCancel,
+}) => {
   const ref = useRef(null)
   const titleId = useId()
 
@@ -23,9 +31,9 @@ const ConfirmDialog = ({ title, message, confirmLabel, onConfirm, onCancel }) =>
       <p className="mt-2 wrap-anywhere">{message}</p>
       <div className="dialog-actions">
         <button type="button" className="btn btn-secondary btn-admin" onClick={onCancel}>
-          Cancel
+          {cancelLabel}
         </button>
-        <button type="button" className="btn btn-critical btn-admin" onClick={onConfirm}>
+        <button type="button" className={confirmClassName} onClick={onConfirm}>
           {confirmLabel}
         </button>
       </div>

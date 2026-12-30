@@ -29,3 +29,8 @@ const publicRequest = async (path, { body, ...options } = {}) => {
 export const getOpenEvents = (signal) => publicRequest('/events', { signal })
 
 export const createRegistration = (body) => publicRequest('/registrations', { body })
+
+export const getResultsStatus = (signal) => publicRequest('/results', { signal })
+
+export const getResults = (rollNumber) =>
+  publicRequest(`/students/${encodeURIComponent(rollNumber)}/allocations`)

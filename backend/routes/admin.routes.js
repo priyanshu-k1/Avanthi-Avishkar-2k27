@@ -1,12 +1,14 @@
 const express = require('express');
 const controller = require('../controllers/event.controller');
+const allocations = require('../controllers/allocation.controller');
 const requireAdmin = require('../middleware/auth.middleware');
-const { validate, eventIdParam } = require('../middleware/validate.middleware');
+const { validate, eventIdParam, allocationIdParam } = require('../middleware/validate.middleware');
 
 const router = express.Router();
 
 router.use(requireAdmin);
 router.param('eventId', eventIdParam);
+router.param('allocationId', allocationIdParam);
 
 router.get('/me', (req, res) => {
   res.json({ email: req.user.email });
@@ -22,5 +24,9 @@ router.patch(
   controller.update,
 );
 router.get('/events/:eventId/participants', controller.listParticipants);
+router.post('/events/:eventId/allocations', allocations.generate);
+router.get('/events/:eventId/allocations', allocations.listByEvent);
+router.get('/allocations/:allocationId', allocations.getById);
+router.post('/allocations/:allocationId/publish', allocations.publish);
 
 module.exports = router;

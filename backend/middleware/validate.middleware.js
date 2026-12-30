@@ -52,6 +52,11 @@ const eventIdParam = (req, res, next, value) => {
   next();
 };
 
+const allocationIdParam = (req, res, next, value) => {
+  if (!UUID.test(value)) return next(new HttpError(404, 'Allocation not found'));
+  next();
+};
+
 const registration = (req, res, next) => {
   const { name, roll_number: rollNumber, batch, event_ids: eventIds } = req.body || {};
 
@@ -75,4 +80,4 @@ const registration = (req, res, next) => {
   next();
 };
 
-module.exports = { validate, eventIdParam, registration };
+module.exports = { validate, eventIdParam, allocationIdParam, registration };
