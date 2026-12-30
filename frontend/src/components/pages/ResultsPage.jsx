@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getResults } from '../../utils/publicApi'
+import EventTeams from '../teams/EventTeams'
 import TeamCard from '../teams/TeamCard'
 
 const ROLL_LENGTH = 12
@@ -85,41 +86,44 @@ const ResultsPage = () => {
   }
 
   return (
-    <main className="page page-form flex flex-col gap-8">
-      <Link to="/" className="nav-link self-start">
-        Back to registration
-      </Link>
-      <h1 className="text-h1">Find my team</h1>
-      <form id="roll-search" className="field" noValidate onSubmit={search}>
-        <label htmlFor="lookup-roll" className="field-label">
-          Roll number
-        </label>
-        <div className="search">
-          <input
-            id="lookup-roll"
-            className="input search-input"
-            inputMode="numeric"
-            autoComplete="off"
-            value={roll}
-            onChange={change}
-            aria-invalid={invalid ? true : undefined}
-            aria-describedby={invalid ? 'lookup-roll-error' : undefined}
-          />
-          <button
-            type="submit"
-            className="btn btn-primary search-button"
-            aria-busy={state.status === 'loading'}
-          >
-            {state.status === 'loading' ? 'Searching…' : 'Find teams'}
-          </button>
-        </div>
-        {invalid && (
-          <span id="lookup-roll-error" className="field-error">
-            <span className="field-error-prefix">Error:</span> Enter your 12-digit roll number.
-          </span>
-        )}
-      </form>
-      {renderResult()}
+    <main className="page page-public flex flex-col gap-8">
+      <div className="mx-auto flex w-full max-w-form flex-col gap-8">
+        <Link to="/" className="nav-link self-start">
+          Back to registration
+        </Link>
+        <h1 className="text-h1">Find my team</h1>
+        <form id="roll-search" className="field" noValidate onSubmit={search}>
+          <label htmlFor="lookup-roll" className="field-label">
+            Roll number
+          </label>
+          <div className="search">
+            <input
+              id="lookup-roll"
+              className="input search-input"
+              inputMode="numeric"
+              autoComplete="off"
+              value={roll}
+              onChange={change}
+              aria-invalid={invalid ? true : undefined}
+              aria-describedby={invalid ? 'lookup-roll-error' : undefined}
+            />
+            <button
+              type="submit"
+              className="btn btn-primary search-button"
+              aria-busy={state.status === 'loading'}
+            >
+              {state.status === 'loading' ? 'Searching…' : 'Find teams'}
+            </button>
+          </div>
+          {invalid && (
+            <span id="lookup-roll-error" className="field-error">
+              <span className="field-error-prefix">Error:</span> Enter your 12-digit roll number.
+            </span>
+          )}
+        </form>
+        {renderResult()}
+      </div>
+      <EventTeams youRoll={state.data?.student.roll_number} />
     </main>
   )
 }

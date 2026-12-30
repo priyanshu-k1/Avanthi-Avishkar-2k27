@@ -17,8 +17,13 @@ const getById = async (req, res) =>
 const publish = async (req, res) =>
   res.json({ allocation: await allocations.publish(req.params.allocationId, req.user.id) });
 
-const resultStatus = async (req, res) =>
-  res.set('Cache-Control', 'no-store').json({ available: await allocations.hasResults() });
+const resultStatus = async (req, res) => {
+  const events = await allocations.publishedEvents();
+  res.set('Cache-Control', 'no-store').json({ available: events.length > 0, events });
+};
+
+const findByEvent = async (req, res) =>
+  res.set('Cache-Control', 'no-store').json(await allocations.findByEvent(req.params.eventId));
 
 const findByRollNumber = async (req, res) => {
   if (!ROLL_NUMBER.test(req.params.rollNumber)) {
@@ -29,4 +34,12 @@ const findByRollNumber = async (req, res) => {
     .json(await allocations.findByRollNumber(req.params.rollNumber));
 };
 
-module.exports = { generate, listByEvent, getById, publish, resultStatus, findByRollNumber };
+module.exports = {
+  generate,
+  listByEvent,
+  getById,
+  publish,
+  resultStatus,
+  findByEvent,
+  findByRollNumber,
+};

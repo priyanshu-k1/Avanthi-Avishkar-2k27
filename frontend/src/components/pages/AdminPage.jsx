@@ -5,6 +5,7 @@ import { supabase } from '../../utils/supabase'
 import EventDetail from '../admin/EventDetail'
 import EventForm from '../admin/EventForm'
 import EventList from '../admin/EventList'
+import ExportButtons from '../admin/ExportButtons'
 
 const byName = (first, second) => first.name.localeCompare(second.name)
 
@@ -78,6 +79,8 @@ const AdminPage = () => {
           Sign out
         </button>
       </header>
+
+      <ExportButtons />
 
       <div className="admin-layout">
         <aside className={showDetail ? 'admin-list hidden lg:block' : 'admin-list'}>

@@ -107,7 +107,40 @@ const latestPublished = async () => {
   return [...latest.values()];
 };
 
-const hasResults = async () => (await latestPublished()).length > 0;
+const publishedEvents = async () =>
+  (await latestPublished())
+    .map((run) => ({
+      event_id: run.event_id,
+      event_name: run.events.name,
+      published_at: run.published_at,
+    }))
+    .sort((first, second) => first.event_name.localeCompare(second.event_name));
+
+const getTeams = async (runId) => {
+  const rows = [];
+  for (;;) {
+    const data = unwrap(
+      await supabase
+        .from('teams')
+        .select('team_number, team_members(students(name, roll_number, batch))')
+        .eq('allocation_run_id', runId)
+        .order('team_number')
+        .range(rows.length, rows.length + 999),
+    );
+    if (data.length === 0) return toTeams(rows);
+    rows.push(...data);
+  }
+};
+
+const findByEvent = async (eventId) => {
+  const run = (await latestPublished()).find((item) => item.event_id === eventId);
+  if (!run) throw new HttpError(404, 'Results not published yet');
+
+  return {
+    event: { event_id: eventId, event_name: run.events.name, published_at: run.published_at },
+    teams: await getTeams(run.id),
+  };
+};
 
 const findByRollNumber = async (rollNumber) => {
   const student = unwrap(
@@ -151,4 +184,14 @@ const findByRollNumber = async (rollNumber) => {
   };
 };
 
-module.exports = { getById, listByEvent, generate, publish, hasResults, findByRollNumber };
+module.exports = {
+  getById,
+  listByEvent,
+  generate,
+  publish,
+  latestPublished,
+  publishedEvents,
+  getTeams,
+  findByEvent,
+  findByRollNumber,
+};

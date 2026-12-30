@@ -3,7 +3,7 @@ import { supabase } from './supabase'
 
 const signOut = () => supabase.auth.signOut({ scope: 'local' })
 
-export const apiRequest = async (path, { method = 'GET', body, signal } = {}) => {
+const adminFetch = async (path, { method = 'GET', body, signal } = {}) => {
   const { data } = await supabase.auth.getSession()
   if (!data.session) {
     await signOut()
@@ -13,9 +13,8 @@ export const apiRequest = async (path, { method = 'GET', body, signal } = {}) =>
   const headers = { Authorization: `Bearer ${data.session.access_token}` }
   if (body) headers['Content-Type'] = 'application/json'
 
-  let response
   try {
-    response = await fetch(`${API_URL}/api/admin${path}`, {
+    return await fetch(`${API_URL}/api/admin${path}`, {
       method,
       signal,
       headers,
@@ -27,9 +26,28 @@ export const apiRequest = async (path, { method = 'GET', body, signal } = {}) =>
       cause: error,
     })
   }
+}
 
-  const payload = await response.json().catch(() => null)
-  if (response.ok && payload) return payload
+const fail = async (response, payload) => {
   if (response.status === 401 || response.status === 403) await signOut()
   throw new Error(payload?.error || 'The request failed. Try again.')
+}
+
+export const apiRequest = async (path, options) => {
+  const response = await adminFetch(path, options)
+  const payload = await response.json().catch(() => null)
+  if (response.ok && payload) return payload
+  return fail(response, payload)
+}
+
+export const apiDownload = async (path, filename) => {
+  const response = await adminFetch(path)
+  if (!response.ok) return fail(response, await response.json().catch(() => null))
+
+  const url = URL.createObjectURL(await response.blob())
+  const link = document.createElement('a')
+  link.href = url
+  link.download = filename
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
 }

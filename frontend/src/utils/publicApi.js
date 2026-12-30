@@ -34,3 +34,6 @@ export const getResultsStatus = (signal) => publicRequest('/results', { signal }
 
 export const getResults = (rollNumber) =>
   publicRequest(`/students/${encodeURIComponent(rollNumber)}/allocations`)
+
+export const getEventTeams = (eventId, signal) =>
+  publicRequest(`/events/${encodeURIComponent(eventId)}/teams`, { signal })

@@ -22,6 +22,10 @@
           "type": "folder",
           "children": [
             {
+              "name": "allocation.controller.js",
+              "type": "file"
+            },
+            {
               "name": "event.controller.js",
               "type": "file"
             },
@@ -60,6 +64,10 @@
             {
               "name": "registration.routes.js",
               "type": "file"
+            },
+            {
+              "name": "result.routes.js",
+              "type": "file"
             }
           ]
         },
@@ -67,6 +75,10 @@
           "name": "services",
           "type": "folder",
           "children": [
+            {
+              "name": "allocation.service.js",
+              "type": "file"
+            },
             {
               "name": "event.service.js",
               "type": "file"
@@ -152,6 +164,10 @@
                     {
                       "name": "ProtectedRoute.jsx",
                       "type": "file"
+                    },
+                    {
+                      "name": "supportModal.jsx",
+                      "type": "file"
                     }
                   ]
                 },
@@ -159,6 +175,10 @@
                   "name": "admin",
                   "type": "folder",
                   "children": [
+                    {
+                      "name": "AllocationsTab.jsx",
+                      "type": "file"
+                    },
                     {
                       "name": "ConfirmDialog.jsx",
                       "type": "file"
@@ -198,6 +218,28 @@
                   ]
                 },
                 {
+                  "name": "landing",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "Backdrop.jsx",
+                      "type": "file"
+                    },
+                    {
+                      "name": "DispatchBoard.jsx",
+                      "type": "file"
+                    },
+                    {
+                      "name": "Header.jsx",
+                      "type": "file"
+                    },
+                    {
+                      "name": "LandingHero.jsx",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
                   "name": "pages",
                   "type": "folder",
                   "children": [
@@ -216,6 +258,14 @@
                     {
                       "name": "LoadingPage.jsx",
                       "type": "file"
+                    },
+                    {
+                      "name": "ResultsPage.jsx",
+                      "type": "file"
+                    },
+                    {
+                      "name": "landing.css",
+                      "type": "file"
                     }
                   ]
                 },
@@ -229,6 +279,28 @@
                     },
                     {
                       "name": "RegistrationForm.jsx",
+                      "type": "file"
+                    },
+                    {
+                      "name": "RollProgress.jsx",
+                      "type": "file"
+                    },
+                    {
+                      "name": "StepHeading.jsx",
+                      "type": "file"
+                    },
+                    {
+                      "name": "SuccessStamp.jsx",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "teams",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "TeamCard.jsx",
                       "type": "file"
                     }
                   ]
@@ -319,7 +391,7 @@
     }
   ],
   "metadata": {
-    "generated": "2026-12-30T02:58:39.495Z",
+    "generated": "2026-12-30T16:07:00.807Z",
     "generator": "FileTree Pro Extension",
     "version": "0.2.0",
     "showIcons": false,

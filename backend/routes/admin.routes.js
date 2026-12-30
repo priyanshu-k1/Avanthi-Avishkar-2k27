@@ -1,6 +1,7 @@
 const express = require('express');
 const controller = require('../controllers/event.controller');
 const allocations = require('../controllers/allocation.controller');
+const exporter = require('../controllers/export.controller');
 const requireAdmin = require('../middleware/auth.middleware');
 const { validate, eventIdParam, allocationIdParam } = require('../middleware/validate.middleware');
 
@@ -14,6 +15,8 @@ router.get('/me', (req, res) => {
   res.json({ email: req.user.email });
 });
 
+router.get('/exports/registrations', exporter.registrations);
+router.get('/exports/teams', exporter.teams);
 router.get('/events', controller.listAll);
 router.post('/events', validate({ required: ['name', 'team_size'] }), controller.create);
 router.get('/events/:eventId', controller.getById);
