@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { MotionConfig, motion, useAnimationFrame, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
-import { ArrowUpRight } from 'lucide-react'
+
 import logo from '../../assets/avanthiLogo.webp'
 import { FEST_NAME } from '../../utils/constants'
 
@@ -19,7 +19,7 @@ const MARQUEE_NAMES = Array.from(
   () => SPECIAL_THANKS,
 ).flat()
 
-const PORTFOLIO_URL = 'https://priyanshu-portfolio-v2.vercel.app/'
+
 
 const ThanksPill = ({ name }) => (
   <li className="flex shrink-0 items-center gap-3 rounded-full border border-line bg-canvas/60 py-2 pr-5 pl-2">
@@ -82,7 +82,7 @@ const SpecialThanks = () => {
 
 const Header = () => (
   <MotionConfig reducedMotion="user">
-    <footer className="px-3 pt-16 pb-3 sm:px-6 sm:pb-6">
+    <div className="px-3 pt-16 pb-3 sm:px-6 sm:pb-6">
       <motion.div
         initial={{ opacity: 0, y: 32 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -134,24 +134,10 @@ const Header = () => (
 
           <SpecialThanks />
 
-          <div className="flex flex-col gap-3 border-t border-line pt-5 text-small text-muted sm:flex-row sm:items-center sm:justify-between">
-            <p>© {new Date().getFullYear()} Avanthi PG College Dilsukhnagar</p>
-            <a
-              href={PORTFOLIO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex min-h-11 items-center gap-2 self-start rounded-full border border-line-strong px-5 text-ink transition-colors hover:border-primary hover:bg-primary hover:text-canvas sm:self-auto"
-            >
-              Developed by Priyanshu Kumar
-              <ArrowUpRight
-                className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              />
-            </a>
-          </div>
+          
         </div>
       </motion.div>
-    </footer>
+    </div>
   </MotionConfig>
 )
 
