@@ -1,0 +1,58 @@
+import { useLocation, useSearchParams } from 'react-router-dom'
+import EventControls from './EventControls'
+import EventForm from './EventForm'
+import ParticipantsTable from './ParticipantsTable'
+import StatusTag from './StatusTag'
+
+const TABS = [
+  { id: 'participants', label: 'Participants' },
+  { id: 'setup', label: 'Setup' },
+]
+
+const EventDetail = ({ event, onSaved }) => {
+  const [params, setParams] = useSearchParams()
+  const { state } = useLocation()
+  const tab = params.get('tab') === 'setup' ? 'setup' : 'participants'
+
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-wrap items-center gap-3">
+        <h2 className="text-h2 wrap-anywhere">{event.name}</h2>
+        <StatusTag event={event} />
+      </div>
+
+      <EventControls event={event} onSaved={onSaved} />
+
+      <div role="tablist" className="tabs">
+        {TABS.map(({ id, label }) => (
+          <button
+            key={id}
+            id={`tab-${id}`}
+            type="button"
+            role="tab"
+            className="tab"
+            aria-selected={tab === id}
+            aria-controls={`panel-${id}`}
+            onClick={() => setParams({ tab: id }, { replace: true })}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <div
+        id="panel-participants"
+        role="tabpanel"
+        aria-labelledby="tab-participants"
+        hidden={tab !== 'participants'}
+      >
+        <ParticipantsTable eventId={event.id} />
+      </div>
+      <div id="panel-setup" role="tabpanel" aria-labelledby="tab-setup" hidden={tab !== 'setup'}>
+        <EventForm event={event} created={state?.created} onSaved={onSaved} />
+      </div>
+    </div>
+  )
+}
+
+export default EventDetail

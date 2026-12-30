@@ -3,6 +3,8 @@ const { HttpError } = require('../utils/http');
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const ZONED_DATE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/;
 const STATUSES = ['draft', 'active', 'completed', 'archived'];
+const ROLL_NUMBER = /^\d{12}$/;
+const BATCHES = ['Senior', 'Junior'];
 
 const isText = (value, max) => typeof value === 'string' && value.length <= max;
 const isCount = (value) => Number.isInteger(value) && value >= 1 && value <= 100000;
@@ -50,4 +52,27 @@ const eventIdParam = (req, res, next, value) => {
   next();
 };
 
-module.exports = { validate, eventIdParam };
+const registration = (req, res, next) => {
+  const { name, roll_number: rollNumber, batch, event_ids: eventIds } = req.body || {};
+
+  if (typeof name !== 'string' || !isText(name.trim(), 100) || name.trim() === '') {
+    throw new HttpError(400, rules.name[1]);
+  }
+  if (typeof rollNumber !== 'string' || !ROLL_NUMBER.test(rollNumber)) {
+    throw new HttpError(400, 'Roll number must be exactly 12 digits');
+  }
+  if (!BATCHES.includes(batch)) throw new HttpError(400, 'Batch must be Senior or Junior');
+  if (
+    !Array.isArray(eventIds) ||
+    eventIds.length === 0 ||
+    eventIds.length > 50 ||
+    !eventIds.every((id) => typeof id === 'string' && UUID.test(id))
+  ) {
+    throw new HttpError(400, 'Select at least one event');
+  }
+
+  req.values = { name: name.trim(), rollNumber, batch, eventIds };
+  next();
+};
+
+module.exports = { validate, eventIdParam, registration };

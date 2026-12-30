@@ -45,7 +45,7 @@ const LoadingBackdrop = ({ paused }) => {
         <motion.div
           key={row}
           className="flex h-28 w-max"
-          initial={false}
+          initial={true}
           animate={still ? undefined : { x: row % 2 ? ['-50%', '0%'] : ['0%', '-50%'] }}
           transition={{ duration: 60 + (row % 4) * 15, ease: 'linear', repeat: Infinity }}
         >

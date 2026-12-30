@@ -5,6 +5,7 @@ const cors = require('cors');
 const supabase = require('./configs/supbase');
 const adminRoutes = require('./routes/admin.routes');
 const eventRoutes = require('./routes/event.routes');
+const registrationRoutes = require('./routes/registration.routes');
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -19,6 +20,7 @@ app.get('/api/health', (req, res) => {
 
 app.use('/api/events', eventRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/registrations', registrationRoutes);
 
 app.use((error, req, res, next) => {
   if (res.headersSent) return next(error);

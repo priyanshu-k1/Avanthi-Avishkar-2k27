@@ -24,6 +24,10 @@
             {
               "name": "event.controller.js",
               "type": "file"
+            },
+            {
+              "name": "registration.controller.js",
+              "type": "file"
             }
           ]
         },
@@ -52,6 +56,10 @@
             {
               "name": "event.routes.js",
               "type": "file"
+            },
+            {
+              "name": "registration.routes.js",
+              "type": "file"
             }
           ]
         },
@@ -61,6 +69,10 @@
           "children": [
             {
               "name": "event.service.js",
+              "type": "file"
+            },
+            {
+              "name": "registration.service.js",
               "type": "file"
             }
           ]
@@ -99,7 +111,17 @@
       "children": [
         {
           "name": "public",
-          "type": "folder"
+          "type": "folder",
+          "children": [
+            {
+              "name": "avishkar-favicon.svg",
+              "type": "file"
+            },
+            {
+              "name": "avishkar-logo.svg",
+              "type": "file"
+            }
+          ]
         },
         {
           "name": "src",
@@ -134,6 +156,48 @@
                   ]
                 },
                 {
+                  "name": "admin",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "ConfirmDialog.jsx",
+                      "type": "file"
+                    },
+                    {
+                      "name": "EventControls.jsx",
+                      "type": "file"
+                    },
+                    {
+                      "name": "EventDetail.jsx",
+                      "type": "file"
+                    },
+                    {
+                      "name": "EventForm.jsx",
+                      "type": "file"
+                    },
+                    {
+                      "name": "EventList.jsx",
+                      "type": "file"
+                    },
+                    {
+                      "name": "LoadError.jsx",
+                      "type": "file"
+                    },
+                    {
+                      "name": "LoadingRows.jsx",
+                      "type": "file"
+                    },
+                    {
+                      "name": "ParticipantsTable.jsx",
+                      "type": "file"
+                    },
+                    {
+                      "name": "StatusTag.jsx",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
                   "name": "pages",
                   "type": "folder",
                   "children": [
@@ -154,6 +218,20 @@
                       "type": "file"
                     }
                   ]
+                },
+                {
+                  "name": "registration",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "EventOption.jsx",
+                      "type": "file"
+                    },
+                    {
+                      "name": "RegistrationForm.jsx",
+                      "type": "file"
+                    }
+                  ]
                 }
               ]
             },
@@ -162,7 +240,19 @@
               "type": "folder",
               "children": [
                 {
+                  "name": "api.js",
+                  "type": "file"
+                },
+                {
                   "name": "constants.js",
+                  "type": "file"
+                },
+                {
+                  "name": "events.js",
+                  "type": "file"
+                },
+                {
+                  "name": "publicApi.js",
                   "type": "file"
                 },
                 {
@@ -229,7 +319,7 @@
     }
   ],
   "metadata": {
-    "generated": "2026-12-30T01:58:35.227Z",
+    "generated": "2026-12-30T02:58:39.495Z",
     "generator": "FileTree Pro Extension",
     "version": "0.2.0",
     "showIcons": false,
