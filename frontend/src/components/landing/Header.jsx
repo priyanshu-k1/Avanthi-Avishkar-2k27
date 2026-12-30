@@ -92,21 +92,18 @@ const Header = () => (
       >
         <div className="pointer-events-none absolute -top-64 -right-48 -z-10 size-144 bg-[radial-gradient(closest-side,rgb(255_87_34/0.4),transparent)]" />
         <div className="pointer-events-none absolute -bottom-72 -left-56 -z-10 size-144 bg-[radial-gradient(closest-side,rgb(255_87_34/0.22),transparent)]" />
-
-        <div className="flex flex-col gap-10 p-6 sm:p-10 lg:p-14">
-          <p className="text-center text-balance bg-linear-to-r from-ink via-primary to-primary bg-clip-text font-display text-[clamp(2.25rem,6vw,4.5rem)] leading-none font-extrabold tracking-tight text-transparent">
-            {FEST_NAME} 2K27
-          </p>
-
-          <div className="-mt-6 flex justify-center">
+        <div className="mt-6 flex justify-center">
             <div className="flex items-center gap-3">
               <span className="grid size-14 shrink-0 place-items-center rounded-full bg-ink p-1">
                 <img src={logo} alt="" width="48" height="48" className="size-12 object-contain" />
               </span>
               <p className="font-semibold">Avanthi PG College Dilsukhnagar</p>
             </div>
-          </div>
-
+        </div>
+        <div className="flex flex-col gap-10 p-6 sm:p-10 lg:p-14 -mt-10">
+          <p className="text-center text-balance bg-linear-to-r from-ink via-primary to-primary bg-clip-text font-display text-[clamp(2.25rem,6vw,4.5rem)] leading-none font-extrabold tracking-tight text-transparent">
+            {FEST_NAME} 2K27
+          </p>
           <div className="flex flex-col gap-5">
             <h2 className="text-center text-h2">Meet the coordinators</h2>
             <ul className="flex flex-wrap justify-center gap-3">
