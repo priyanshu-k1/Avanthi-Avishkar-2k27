@@ -58,7 +58,19 @@ const registrations = async () => {
 
   const events = unwrap(await supabase.from('events').select('id, name').order('name'));
   const workbook = new ExcelJS.Workbook();
-  addSheet(workbook, 'All students', STUDENT_COLUMNS, students);
+  const allStudents = students
+    .map((student) => {
+      const registered = new Set(student.event_registrations.map((entry) => entry.event_id));
+      return {
+        ...student,
+        events: events
+          .filter((event) => registered.has(event.id))
+          .map((event) => event.name)
+          .join(', '),
+      };
+    })
+    .sort((first, second) => first.batch.localeCompare(second.batch));
+  addSheet(workbook, 'All students', [...STUDENT_COLUMNS, ['Event', 'events', 60]], allStudents);
 
   for (const event of events) {
     const rows = students

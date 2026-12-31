@@ -14,6 +14,9 @@ const AdminPage = () => {
   const navigate = useNavigate()
   const [list, setList] = useState({ status: 'loading', events: [], error: '' })
   const [run, setRun] = useState(0)
+  const [version, setVersion] = useState(0)
+  const [refreshing, setRefreshing] = useState(false)
+  const [refreshError, setRefreshError] = useState('')
 
   useEffect(() => {
     const controller = new AbortController()
@@ -32,6 +35,22 @@ const AdminPage = () => {
   const retry = () => {
     setList({ status: 'loading', events: [], error: '' })
     setRun((value) => value + 1)
+  }
+
+  const refresh = async () => {
+    if (refreshing) return
+    setRefreshing(true)
+    setRefreshError('')
+
+    try {
+      const { events } = await apiRequest('/events')
+      setList({ status: 'ready', events, error: '' })
+      setVersion((value) => value + 1)
+    } catch (error) {
+      setRefreshError(error.message)
+    } finally {
+      setRefreshing(false)
+    }
   }
 
   const saveEvent = (saved) =>
@@ -61,7 +80,9 @@ const AdminPage = () => {
         </div>
       )
     }
-    if (selected) return <EventDetail key={selected.id} event={selected} onSaved={saveEvent} />
+    if (selected) {
+      return <EventDetail key={`${selected.id}-${version}`} event={selected} onSaved={saveEvent} />
+    }
 
     return (
       <div className="empty-state">
@@ -75,12 +96,33 @@ const AdminPage = () => {
     <main className="mx-auto w-full max-w-admin">
       <header className="site-header">
         <h1 className="text-h1">Admin</h1>
-        <button type="button" className="btn btn-secondary btn-admin" onClick={signOut}>
-          Sign out
-        </button>
+        <div className="flex flex-wrap gap-3">
+          <button
+            type="button"
+            className="btn btn-secondary btn-admin min-w-36"
+            disabled={list.status === 'loading'}
+            aria-busy={refreshing}
+            onClick={refresh}
+          >
+            {refreshing ? 'Refreshing…' : 'Refresh'}
+          </button>
+          <button type="button" className="btn btn-secondary btn-admin" onClick={signOut}>
+            Sign out
+          </button>
+        </div>
       </header>
 
+      {refreshError && (
+        <div role="alert" className="banner banner-error">
+          <p>{refreshError}</p>
+          <button type="button" className="btn btn-secondary btn-admin" onClick={refresh}>
+            Try again
+          </button>
+        </div>
+      )}
+
       <ExportButtons />
+     
 
       <div className="admin-layout">
         <aside className={showDetail ? 'admin-list hidden lg:block' : 'admin-list'}>
