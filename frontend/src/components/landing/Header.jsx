@@ -5,7 +5,7 @@ import logo from '../../assets/avanthiLogo.webp'
 import { FEST_NAME } from '../../utils/constants'
 
 const COORDINATORS = ['Priyanshu', 'Shreya', 'Prashant', 'Moyeen',
-  'Hari Prasad', 'Manjuna', 'Divya', 'Harshitha', 'Jahnavi']
+  'Hari Prasad', 'Manjula', 'Divya', 'Harshitha', 'Jahnavi']
 
 const SPECIAL_THANKS = ['Pranusha', 'Swetha', 'Mounika', 'Jahnavi', 'Thanusri',
   'Sreeja', 'Sanjana', 'Harshitha', 'Shreya', 'Zubair', 'Shiva', 'Varshini',

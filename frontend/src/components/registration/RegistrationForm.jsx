@@ -35,7 +35,7 @@ const getRollError = (roll, batch) => {
 const FieldError = ({ id, message }) =>
   message ? (
     <span id={id} className="field-error text-primary">
-      <span className="field-error-prefix"></span> {message}
+      {message}
     </span>
   ) : null
 
@@ -222,7 +222,7 @@ const RegistrationForm = () => {
               total={ROLL_LENGTH}
               wrongIndex={wrongIndex}
             />
-            <FieldError id="roll_number-error" message={shownErrors.roll_number == null ?null : "Invalid roll number."} />
+            <FieldError id="roll_number-error" message={shownErrors.roll_number ? "Roll number doesn't match your batch or format." : null} />
           </div>
 
           <fieldset className="field" {...describe('batch')}>
