@@ -8,11 +8,34 @@ import SuccessStamp from './SuccessStamp'
 const EMPTY = { name: '', roll_number: '', batch: '' }
 const BATCHES = ['Senior', 'Junior']
 const ROLL_LENGTH = 12
+const COLLEGE_CODE = '1305'
+const COURSE_CODE = '862'
+const BATCH_YEARS = { Senior: '25', Junior: '26' }
+const MAX_STUDENT_NUMBER = 155
+
+const getRollError = (roll, batch) => {
+  if (!COLLEGE_CODE.startsWith(roll.slice(0, 4))) return `Roll number must start with ${COLLEGE_CODE}.`
+
+  const years = batch ? [BATCH_YEARS[batch]] : Object.values(BATCH_YEARS)
+  if (!years.some((year) => year.startsWith(roll.slice(4, 6)))) {
+    return `Digits 5 and 6 must be ${years.join(' or ')}${batch ? ` for ${batch}` : ''}.`
+  }
+
+  if (!COURSE_CODE.startsWith(roll.slice(6, 9))) return `Digits 7 to 9 must be ${COURSE_CODE}.`
+
+  const student = roll.slice(9)
+  const tooHigh = Number(student.padEnd(3, '0')) > MAX_STUDENT_NUMBER
+  if (student && (tooHigh || student === '000')) {
+    return `Last 3 digits must be from 001 to ${MAX_STUDENT_NUMBER}.`
+  }
+
+  return ''
+}
 
 const FieldError = ({ id, message }) =>
   message ? (
-    <span id={id} className="field-error">
-      <span className="field-error-prefix">Error:</span> {message}
+    <span id={id} className="field-error text-primary">
+      <span className="field-error-prefix"></span> {message}
     </span>
   ) : null
 
@@ -57,12 +80,21 @@ const RegistrationForm = () => {
   const change = ({ target }) => {
     const value =
       target.name === 'roll_number' ? target.value.replace(/\D/g, '').slice(0, ROLL_LENGTH) : target.value
+    if (target.name === 'roll_number') setErrors((current) => ({ ...current, roll_number: undefined }))
     setValues((current) => ({ ...current, [target.name]: value }))
   }
 
-  const detailsDone = Boolean(
-    values.name.trim() && values.roll_number.length === ROLL_LENGTH && values.batch,
+  const rollError = getRollError(values.roll_number, values.batch)
+  const wrongIndex = [...values.roll_number].findIndex((_, index) =>
+    getRollError(values.roll_number.slice(0, index + 1), values.batch),
   )
+  const rollValid = !rollError && values.roll_number.length === ROLL_LENGTH
+  const shownErrors = {
+    ...errors,
+    roll_number: rollError || (rollValid ? undefined : errors.roll_number),
+  }
+
+  const detailsDone = Boolean(values.name.trim() && rollValid && values.batch)
 
   const toggle = (id) =>
     setSelected((current) =>
@@ -72,7 +104,7 @@ const RegistrationForm = () => {
   const validate = () => {
     const next = {}
     if (!values.name.trim()) next.name = 'Enter your full name.'
-    if (values.roll_number.length !== ROLL_LENGTH) next.roll_number = 'Enter your 12-digit roll number.'
+    if (!rollValid) next.roll_number = rollError || 'Enter your 12-digit roll number.'
     if (!values.batch) next.batch = 'Choose Senior or Junior.'
     if (chosen.length === 0) next.events = 'Select at least one event.'
     return next
@@ -108,8 +140,8 @@ const RegistrationForm = () => {
   }
 
   const describe = (name) => ({
-    'aria-invalid': errors[name] ? true : undefined,
-    'aria-describedby': errors[name] ? `${name}-error` : undefined,
+    'aria-invalid': shownErrors[name] ? true : undefined,
+    'aria-describedby': shownErrors[name] ? `${name}-error` : undefined,
   })
 
   const renderBody = () => {
@@ -178,15 +210,19 @@ const RegistrationForm = () => {
             <input
               id="roll_number"
               name="roll_number"
-              className="input font-mono tabular-nums"
+              className={shownErrors.roll_number ? 'input font-mono tabular-nums text-primary' : 'input font-mono tabular-nums'}
               inputMode="numeric"
               autoComplete="off"
               value={values.roll_number}
               onChange={change}
               {...describe('roll_number')}
             />
-            <RollProgress count={values.roll_number.length} total={ROLL_LENGTH} />
-            <FieldError id="roll_number-error" message={errors.roll_number} />
+            <RollProgress
+              count={values.roll_number.length}
+              total={ROLL_LENGTH}
+              wrongIndex={wrongIndex}
+            />
+            <FieldError id="roll_number-error" message={shownErrors.roll_number == null ?null : "Invalid roll number."} />
           </div>
 
           <fieldset className="field" {...describe('batch')}>
