@@ -3,7 +3,7 @@ import { EVENT_DATE } from '../../utils/constants'
 import DispatchBoard from './DispatchBoard.jsx'
 import SupportModal from '../UI/supportModal.jsx'
 
-const LandingHero = ({ paused, onToggleMotion }) => {
+const LandingHero = ({ paused, onToggleMotion, tagline }) => {
   const [isSupportModalOpen, setIsSupportModalOpen] = useState(false)
 
   return (
@@ -26,7 +26,7 @@ const LandingHero = ({ paused, onToggleMotion }) => {
       </div>
       <p className="data">Technical fest, {EVENT_DATE}</p>
       <DispatchBoard />
-      <p className="text-muted">Pick your events. Teams are drawn at random for each one.</p>
+      {tagline && <p className="text-muted">{tagline}</p>}
       <SupportModal isOpen={isSupportModalOpen} onClose={() => setIsSupportModalOpen(false)} />
     </header>
   )

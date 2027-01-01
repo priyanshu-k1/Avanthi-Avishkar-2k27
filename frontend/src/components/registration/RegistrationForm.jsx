@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
-import { createRegistration, getOpenEvents } from '../../utils/publicApi'
+import { useState } from 'react'
+import { createRegistration } from '../../utils/publicApi'
 import EventOption from './EventOption'
 import RollProgress from './RollProgress'
 import StepHeading from './StepHeading'
-import SuccessStamp from './SuccessStamp'
 
 const EMPTY = { name: '', roll_number: '', batch: '' }
 const BATCHES = ['Senior', 'Junior']
@@ -39,43 +38,12 @@ const FieldError = ({ id, message }) =>
     </span>
   ) : null
 
-const RegistrationForm = () => {
-  const [list, setList] = useState({ status: 'loading', events: [], error: '' })
-  const [run, setRun] = useState(0)
+const RegistrationForm = ({ events, onReload, onNotice }) => {
   const [values, setValues] = useState(EMPTY)
   const [selected, setSelected] = useState([])
   const [errors, setErrors] = useState({})
   const [saving, setSaving] = useState(false)
-  const [failure, setFailure] = useState('')
-  const [success, setSuccess] = useState(null)
-  const failureRef = useRef(null)
-  const successRef = useRef(null)
-
-  useEffect(() => {
-    const controller = new AbortController()
-
-    getOpenEvents(controller.signal)
-      .then(({ events }) => setList({ status: 'ready', events, error: '' }))
-      .catch((error) => {
-        if (!controller.signal.aborted) {
-          setList({ status: 'failed', events: [], error: error.message })
-        }
-      })
-
-    return () => controller.abort()
-  }, [run])
-
-  useEffect(() => {
-    if (failure) failureRef.current.focus()
-  }, [failure])
-
-  useEffect(() => {
-    if (success) successRef.current.focus()
-  }, [success])
-
-  const reload = () => setRun((value) => value + 1)
-
-  const chosen = list.events.filter((event) => !event.is_full && selected.includes(event.id))
+  const chosen = events.filter((event) => !event.is_full && selected.includes(event.id))
 
   const change = ({ target }) => {
     const value =
@@ -116,8 +84,7 @@ const RegistrationForm = () => {
 
     const next = validate()
     setErrors(next)
-    setFailure('')
-    setSuccess(null)
+    onNotice(null)
     if (Object.keys(next).length > 0) return
 
     setSaving(true)
@@ -127,13 +94,14 @@ const RegistrationForm = () => {
         name: values.name.trim(),
         event_ids: chosen.map((item) => item.id),
       })
-      setSuccess({ rollNumber: values.roll_number, events: chosen.map((item) => item.name) })
+      const names = chosen.map((item) => item.name).join(', ')
+      onNotice({ type: 'success', message: `Registered ${values.roll_number} for ${names}.` })
       setValues(EMPTY)
       setSelected([])
-      reload()
+      onReload()
     } catch (error) {
-      setFailure(error.message)
-      if (error.status === 409) reload()
+      onNotice({ type: 'error', message: error.message })
+      if (error.status === 409) onReload()
     } finally {
       setSaving(false)
     }
@@ -144,45 +112,18 @@ const RegistrationForm = () => {
     'aria-describedby': shownErrors[name] ? `${name}-error` : undefined,
   })
 
-  const renderBody = () => {
-    if (list.status === 'loading') {
-      return (
-        <div role="status">
-          <p className="loading">Loading events</p>
-          <div className="placeholder-row" />
-          <div className="placeholder-row" />
-        </div>
-      )
-    }
-
-    if (list.status === 'failed') {
-      return (
-        <div role="alert" className="banner banner-error">
-          <p>{list.error}</p>
-          <button type="button" className="btn btn-secondary" onClick={reload}>
-            Try again
-          </button>
-        </div>
-      )
-    }
-
-    if (list.events.length === 0) {
-      return (
-        <div className="empty-state">
-          <h3 className="text-h3">Registration is closed</h3>
-          <p>No events are open for registration.</p>
-        </div>
-      )
-    }
-
-    return (
+  return (
+    <section className="flex flex-col gap-4" aria-labelledby="register-title">
+      <div className="flex items-center justify-between gap-4">
+        <h2 id="register-title" className="text-h2">
+          Register
+        </h2>
+        <span className="live">
+          <span className="live-signal loop" aria-hidden="true" />
+          Registration open
+        </span>
+      </div>
       <form className="rise flex flex-col gap-4" noValidate onSubmit={submit}>
-        {failure && (
-          <div ref={failureRef} tabIndex={-1} role="alert" className="banner banner-error">
-            <p>{failure}</p>
-          </div>
-        )}
-
         <fieldset className="flex min-w-0 flex-col gap-4" disabled={saving}>
           <StepHeading number="01" title="Your details" done={detailsDone} />
 
@@ -251,7 +192,7 @@ const RegistrationForm = () => {
             <legend className="sr-only">Events</legend>
             <StepHeading number="02" title="Pick events" done={chosen.length > 0} />
             <div className="event-grid">
-              {list.events.map((event) => (
+              {events.map((event) => (
                 <EventOption
                   key={event.id}
                   event={event}
@@ -278,34 +219,6 @@ const RegistrationForm = () => {
           </button>
         </div>
       </form>
-    )
-  }
-
-  return (
-    <section className="flex flex-col gap-4" aria-labelledby="register-title">
-      <div className="flex items-center justify-between gap-4">
-        <h2 id="register-title" className="text-h2">
-          Register
-        </h2>
-        {list.events.some((event) => !event.is_full) && (
-          <span className="live">
-            <span className="live-signal loop" aria-hidden="true" />
-            Registration open
-          </span>
-        )}
-      </div>
-      {success && (
-        <div ref={successRef} tabIndex={-1} role="status" className="banner banner-success">
-          <SuccessStamp />
-          <p>
-            Registered {success.rollNumber} for {success.events.join(', ')}.
-          </p>
-          <button type="button" className="btn btn-secondary" onClick={() => setSuccess(null)}>
-            Dismiss
-          </button>
-        </div>
-      )}
-      {renderBody()}
     </section>
   )
 }
