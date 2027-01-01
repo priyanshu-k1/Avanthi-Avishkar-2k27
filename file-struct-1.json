@@ -30,6 +30,10 @@
               "type": "file"
             },
             {
+              "name": "export.controller.js",
+              "type": "file"
+            },
+            {
               "name": "registration.controller.js",
               "type": "file"
             }
@@ -41,6 +45,10 @@
           "children": [
             {
               "name": "auth.middleware.js",
+              "type": "file"
+            },
+            {
+              "name": "limit.middleware.js",
               "type": "file"
             },
             {
@@ -81,6 +89,10 @@
             },
             {
               "name": "event.service.js",
+              "type": "file"
+            },
+            {
+              "name": "export.service.js",
               "type": "file"
             },
             {
@@ -146,6 +158,10 @@
                 {
                   "name": "avanthiLogo.webp",
                   "type": "file"
+                },
+                {
+                  "name": "avishkar-logo.svg",
+                  "type": "file"
                 }
               ]
             },
@@ -197,6 +213,10 @@
                     },
                     {
                       "name": "EventList.jsx",
+                      "type": "file"
+                    },
+                    {
+                      "name": "ExportButtons.jsx",
                       "type": "file"
                     },
                     {
@@ -278,6 +298,10 @@
                       "type": "file"
                     },
                     {
+                      "name": "RegistrationBanner.jsx",
+                      "type": "file"
+                    },
+                    {
                       "name": "RegistrationForm.jsx",
                       "type": "file"
                     },
@@ -299,6 +323,14 @@
                   "name": "teams",
                   "type": "folder",
                   "children": [
+                    {
+                      "name": "EventTeams.jsx",
+                      "type": "file"
+                    },
+                    {
+                      "name": "RollSearch.jsx",
+                      "type": "file"
+                    },
                     {
                       "name": "TeamCard.jsx",
                       "type": "file"
@@ -391,7 +423,7 @@
     }
   ],
   "metadata": {
-    "generated": "2026-12-30T16:07:00.807Z",
+    "generated": "2027-01-01T06:51:00.709Z",
     "generator": "FileTree Pro Extension",
     "version": "0.2.0",
     "showIcons": false,

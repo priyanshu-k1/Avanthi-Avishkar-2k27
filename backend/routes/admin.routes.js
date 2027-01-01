@@ -16,7 +16,7 @@ router.get('/me', (req, res) => {
 });
 
 router.get('/exports/registrations', exporter.registrations);
-router.get('/exports/teams', exporter.teams);
+router.get('/exports/teams/:eventId', exporter.teams);
 router.get('/events', controller.listAll);
 router.post('/events', validate({ required: ['name', 'team_size'] }), controller.create);
 router.get('/events/:eventId', controller.getById);

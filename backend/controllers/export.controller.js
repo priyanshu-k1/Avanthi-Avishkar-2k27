@@ -14,6 +14,10 @@ const send = (res, filename, buffer) =>
 const registrations = async (req, res) =>
   send(res, 'registrations.xlsx', await exporter.registrations());
 
-const teams = async (req, res) => send(res, 'teams.xlsx', await exporter.teams());
+const teams = async (req, res) => {
+  const { name, buffer } = await exporter.teams(req.params.eventId);
+  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'event';
+  send(res, `${slug}-teams.xlsx`, buffer);
+};
 
 module.exports = { registrations, teams };

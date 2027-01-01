@@ -95,19 +95,92 @@ const registrations = async () => {
   return workbook.xlsx.writeBuffer();
 };
 
-const teams = async () => {
-  const runs = await allocations.latestPublished();
-  if (runs.length === 0) throw new HttpError(409, 'No teams are published yet');
+const TEAM_COLUMNS = [
+  ['Team', 14],
+  ['Team members', 36],
+  ['Roll number', 20],
+  ['Batch', 12],
+];
+
+const HEADER_ROW = 4;
+const THIN = { style: 'thin', color: { argb: 'FFBFBFBF' } };
+const THICK = { style: 'medium', color: { argb: 'FF000000' } };
+
+const addTitle = (sheet, number, value, font) => {
+  sheet.mergeCells(number, 1, number, TEAM_COLUMNS.length);
+  const cell = sheet.getCell(number, 1);
+  cell.value = value;
+  cell.font = font;
+};
+
+const addHeader = (sheet) => {
+  TEAM_COLUMNS.forEach(([header, width], index) => {
+    sheet.getColumn(index + 1).width = width;
+    const cell = sheet.getCell(HEADER_ROW, index + 1);
+    cell.value = header;
+    cell.font = { bold: true, color: { argb: 'FFFFFFFF' } };
+    cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF292929' } };
+    cell.alignment = { vertical: 'middle' };
+    cell.border = { top: THICK, bottom: THICK, left: THIN, right: THIN };
+  });
+  sheet.getRow(HEADER_ROW).height = 22;
+};
+
+const addTeam = (sheet, { team_number: number, members }) => {
+  const first = sheet.rowCount + 1;
+  const last = first + members.length - 1;
+
+  members.forEach((member, index) => {
+    const row = sheet.getRow(first + index);
+    row.values = [`Team ${number}`, member.name, member.roll_number, member.batch];
+    row.height = 20;
+    for (let column = 1; column <= TEAM_COLUMNS.length; column += 1) {
+      const cell = row.getCell(column);
+      cell.alignment = { vertical: 'middle', wrapText: true };
+      cell.border = {
+        top: index === 0 ? THICK : THIN,
+        bottom: index === members.length - 1 ? THICK : THIN,
+        left: THIN,
+        right: THIN,
+      };
+    }
+  });
+
+  if (last > first) sheet.mergeCells(first, 1, last, 1);
+  const label = sheet.getCell(first, 1);
+  label.font = { bold: true };
+  label.alignment = { vertical: 'middle', horizontal: 'center' };
+};
+
+const teams = async (eventId) => {
+  const run = (await allocations.latestPublished()).find((item) => item.event_id === eventId);
+  if (!run) throw new HttpError(404, 'Teams are not published for this event');
+
+  const list = (await allocations.getTeams(run.id)).filter((team) => team.members.length > 0);
+  const total = list.reduce((sum, team) => sum + team.members.length, 0);
 
   const workbook = new ExcelJS.Workbook();
-  for (const run of runs.sort((a, b) => a.events.name.localeCompare(b.events.name))) {
-    const rows = (await allocations.getTeams(run.id)).flatMap((team) =>
-      team.members.map((member) => ({ ...member, team_number: team.team_number })),
-    );
-    addSheet(workbook, run.events.name, [['Team', 'team_number', 8], ...STUDENT_COLUMNS], rows);
-  }
+  const sheet = workbook.addWorksheet(sheetName(workbook, run.events.name), {
+    views: [{ state: 'frozen', ySplit: HEADER_ROW }],
+    pageSetup: {
+      paperSize: 9,
+      orientation: 'portrait',
+      fitToPage: true,
+      fitToWidth: 1,
+      fitToHeight: 0,
+      printTitlesRow: `${HEADER_ROW}:${HEADER_ROW}`,
+    },
+  });
 
-  return workbook.xlsx.writeBuffer();
+  addTitle(sheet, 1, run.events.name, { bold: true, size: 16 });
+  addTitle(sheet, 2, `Teams: ${list.length}, members: ${total}`, { size: 11 });
+  addTitle(sheet, 3, `Version ${run.version}, published ${toIndiaTime(run.published_at)} IST`, {
+    size: 11,
+  });
+  addHeader(sheet);
+  list.forEach((team) => addTeam(sheet, team));
+
+  return { name: run.events.name, buffer: await workbook.xlsx.writeBuffer() };
 };
 
 module.exports = { registrations, teams };
