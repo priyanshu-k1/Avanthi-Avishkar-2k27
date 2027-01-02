@@ -96,7 +96,124 @@ const participantRemoval = (req, res, next) => {
   next();
 };
 
+const SETTING_RANGES = {
+  question_count: [1, 100],
+  seconds_per_question: [10, 600],
+  duration_minutes: [1, 300],
+  winner_count: [1, 1000],
+};
+
+const isFilled = (value, max) => typeof value === 'string' && isText(value, max) && value.trim() !== '';
+
+const parseQuestion = ({ question, code, options, correct_option: correctOption } = {}) => {
+  if (!isFilled(question, 1000)) {
+    throw new HttpError(400, 'Question is required (up to 1000 characters)');
+  }
+  if (code !== undefined && code !== null && !isText(code, 4000)) {
+    throw new HttpError(400, 'Code must be up to 4000 characters');
+  }
+  if (
+    !Array.isArray(options) ||
+    options.length !== 4 ||
+    !options.every((option) => isFilled(option, 300))
+  ) {
+    throw new HttpError(400, 'Enter all 4 options (up to 300 characters each)');
+  }
+  const trimmed = options.map((option) => option.trim());
+  if (new Set(trimmed).size !== 4) throw new HttpError(400, 'The 4 options must be different');
+  if (!Number.isInteger(correctOption) || correctOption < 0 || correctOption > 3) {
+    throw new HttpError(400, 'Choose the correct option (A, B, C or D)');
+  }
+
+  return {
+    question: question.trim(),
+    code: code?.trim() ? code.replace(/\r\n/g, '\n').trimEnd() : null,
+    options: trimmed,
+    correct_option: correctOption,
+  };
+};
+
+const question = (req, res, next) => {
+  req.values = parseQuestion(req.body);
+  next();
+};
+
+const quizSettings = (req, res, next) => {
+  const body = req.body || {};
+  if (!isFilled(body.start_code, 20)) {
+    throw new HttpError(400, 'Start code is required (up to 20 characters)');
+  }
+
+  const values = { start_code: body.start_code.trim() };
+  for (const [field, [min, max]] of Object.entries(SETTING_RANGES)) {
+    if (body[field] === undefined) continue;
+    if (!Number.isInteger(body[field]) || body[field] < min || body[field] > max) {
+      throw new HttpError(400, `${field} must be a whole number from ${min} to ${max}`);
+    }
+    values[field] = body[field];
+  }
+
+  req.values = values;
+  next();
+};
+
+const quizStatus = (req, res, next) => {
+  const { is_open: isOpen } = req.body || {};
+  if (typeof isOpen !== 'boolean') throw new HttpError(400, 'is_open must be true or false');
+  req.values = { isOpen };
+  next();
+};
+
+const quizStart = (req, res, next) => {
+  const { roll_number: rollNumber, start_code: startCode } = req.body || {};
+  if (typeof rollNumber !== 'string' || !ROLL_NUMBER.test(rollNumber)) {
+    throw new HttpError(400, 'Roll number must be exactly 12 digits');
+  }
+  if (!isFilled(startCode, 20)) throw new HttpError(400, 'Enter the start code');
+  req.values = { rollNumber, startCode };
+  next();
+};
+
+const readToken = (body) => {
+  const { token } = body || {};
+  if (typeof token !== 'string' || !UUID.test(token)) {
+    throw new HttpError(400, 'Start the quiz again');
+  }
+  return token;
+};
+
+const quizToken = (req, res, next) => {
+  req.values = { token: readToken(req.body) };
+  next();
+};
+
+const quizAnswer = (req, res, next) => {
+  const token = readToken(req.body);
+  const { position, selected } = req.body;
+  if (!Number.isInteger(position) || position < 0 || position > 99) {
+    throw new HttpError(400, 'Invalid question number');
+  }
+  if (selected !== null && (!Number.isInteger(selected) || selected < 0 || selected > 3)) {
+    throw new HttpError(400, 'Invalid option');
+  }
+  req.values = { token, position, selected };
+  next();
+};
+
+const questionIdParam = (req, res, next, value) => {
+  if (!UUID.test(value)) return next(new HttpError(404, 'Question not found'));
+  next();
+};
+
 module.exports = {
+  parseQuestion,
+  question,
+  quizSettings,
+  quizStatus,
+  quizStart,
+  quizToken,
+  quizAnswer,
+  questionIdParam,
   validate,
   eventIdParam,
   allocationIdParam,

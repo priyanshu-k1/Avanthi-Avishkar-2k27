@@ -6,6 +6,7 @@ const FAILURES = {
   EVENT_NOT_ALLOWED: [409, 'Teams can only be managed for active or completed events'],
   REGISTRATION_OPEN: [409, 'Close registration before generating teams'],
   NO_PARTICIPANTS: [409, 'There are no registrations to allocate'],
+  QUIZ_OPEN: [409, 'Close the quiz before generating teams'],
   ALLOCATION_NOT_FOUND: [404, 'Allocation not found'],
   ALREADY_PUBLISHED: [409, 'This version is already published'],
   NOT_LATEST: [409, 'Only the newest version can be published'],

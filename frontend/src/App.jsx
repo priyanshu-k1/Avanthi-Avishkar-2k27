@@ -5,6 +5,7 @@ import LandingPage from './components/pages/LandingPage'
 import AdminLoginPage from './components/pages/AdminLoginPage'
 import AdminPage from './components/pages/AdminPage'
 import ResultsPage from './components/pages/ResultsPage.jsx'
+import QuizPage from './components/pages/QuizPage'
 import ProtectedRoute from './components/UI/ProtectedRoute'
 
 function App() {
@@ -14,6 +15,7 @@ function App() {
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/results" element={<ResultsPage />} />
+          <Route path="/quiz" element={<QuizPage />} />
           <Route path="/admin/login" element={<AdminLoginPage />} />
           <Route
             path="/admin/*"

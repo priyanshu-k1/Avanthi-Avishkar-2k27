@@ -3,6 +3,7 @@ import AllocationsTab from './AllocationsTab'
 import EventControls from './EventControls'
 import EventForm from './EventForm'
 import ParticipantsTable from './ParticipantsTable'
+import QuizTab from './QuizTab'
 import StatusTag from './StatusTag'
 
 const TABS = [
@@ -14,7 +15,9 @@ const TABS = [
 const EventDetail = ({ event, onSaved }) => {
   const [params, setParams] = useSearchParams()
   const { state } = useLocation()
-  const tab = TABS.find(({ id }) => id === params.get('tab'))?.id ?? 'participants'
+  const isQuiz = /quiz/i.test(`${event.name} ${event.category ?? ''}`)
+  const tabs = isQuiz ? [...TABS, { id: 'quiz', label: 'Quiz' }] : TABS
+  const tab = tabs.find(({ id }) => id === params.get('tab'))?.id ?? 'participants'
 
   return (
     <div className="flex flex-col gap-6">
@@ -26,7 +29,7 @@ const EventDetail = ({ event, onSaved }) => {
       <EventControls event={event} onSaved={onSaved} />
 
       <div role="tablist" className="tabs">
-        {TABS.map(({ id, label }) => (
+        {tabs.map(({ id, label }) => (
           <button
             key={id}
             id={`tab-${id}`}
@@ -66,6 +69,11 @@ const EventDetail = ({ event, onSaved }) => {
       <div id="panel-setup" role="tabpanel" aria-labelledby="tab-setup" hidden={tab !== 'setup'}>
         <EventForm event={event} created={state?.created} onSaved={onSaved} />
       </div>
+      {isQuiz && (
+        <div id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden={tab !== 'quiz'}>
+          {tab === 'quiz' && <QuizTab eventId={event.id} />}
+        </div>
+      )}
     </div>
   )
 }

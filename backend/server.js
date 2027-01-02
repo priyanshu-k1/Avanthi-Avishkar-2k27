@@ -7,6 +7,7 @@ const adminRoutes = require('./routes/admin.routes');
 const eventRoutes = require('./routes/event.routes');
 const registrationRoutes = require('./routes/registration.routes');
 const resultRoutes = require('./routes/result.routes');
+const quizRoutes = require('./routes/quiz.routes');
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -21,6 +22,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/events', eventRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/registrations', registrationRoutes);
+app.use('/api/quiz', quizRoutes);
 app.use('/api', resultRoutes);
 
 app.use((error, req, res, next) => {

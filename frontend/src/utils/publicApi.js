@@ -37,3 +37,19 @@ export const getResults = (rollNumber) =>
 
 export const getEventTeams = (eventId, signal) =>
   publicRequest(`/events/${encodeURIComponent(eventId)}/teams`, { signal })
+
+export const getQuizStudent = (rollNumber) =>
+  publicRequest(`/quiz/students/${encodeURIComponent(rollNumber)}`)
+
+export const startQuiz = (body) => publicRequest('/quiz/start', { body })
+
+export const sendQuizAnswer = (body) => publicRequest('/quiz/answer', { body })
+
+export const sendTabSwitch = async (token) => {
+  await fetch(`${API_URL}/api/quiz/tab-switch`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ token }),
+    keepalive: true,
+  })
+}

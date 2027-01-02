@@ -11,14 +11,15 @@ const adminFetch = async (path, { method = 'GET', body, signal } = {}) => {
   }
 
   const headers = { Authorization: `Bearer ${data.session.access_token}` }
-  if (body) headers['Content-Type'] = 'application/json'
+  const file = body instanceof Blob
+  if (body) headers['Content-Type'] = file ? 'application/octet-stream' : 'application/json'
 
   try {
     return await fetch(`${API_URL}/api/admin${path}`, {
       method,
       signal,
       headers,
-      body: body && JSON.stringify(body),
+      body: file ? body : body && JSON.stringify(body),
     })
   } catch (error) {
     if (error.name === 'AbortError') throw error
@@ -35,6 +36,7 @@ const fail = async (response, payload) => {
 
 export const apiRequest = async (path, options) => {
   const response = await adminFetch(path, options)
+  if (response.status === 204) return null
   const payload = await response.json().catch(() => null)
   if (response.ok && payload) return payload
   return fail(response, payload)
