@@ -80,4 +80,26 @@ const registration = (req, res, next) => {
   next();
 };
 
-module.exports = { validate, eventIdParam, allocationIdParam, registration };
+const participantRemoval = (req, res, next) => {
+  const { roll_numbers: rollNumbers } = req.body || {};
+
+  if (
+    !Array.isArray(rollNumbers) ||
+    rollNumbers.length === 0 ||
+    rollNumbers.length > 50 ||
+    !rollNumbers.every((value) => isText(value, 50) && value !== '')
+  ) {
+    throw new HttpError(400, 'Select between 1 and 50 students');
+  }
+
+  req.values = { rollNumbers: [...new Set(rollNumbers)] };
+  next();
+};
+
+module.exports = {
+  validate,
+  eventIdParam,
+  allocationIdParam,
+  registration,
+  participantRemoval,
+};

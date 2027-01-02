@@ -20,4 +20,18 @@ const listParticipants = async (req, res) => {
   res.json(await events.listParticipants(req.params.eventId, page));
 };
 
-module.exports = { listOpen, getPublic, listAll, getById, create, update, listParticipants };
+const removeParticipants = async (req, res) =>
+  res.json({
+    removed: await events.removeParticipants(req.params.eventId, req.values.rollNumbers),
+  });
+
+module.exports = {
+  listOpen,
+  getPublic,
+  listAll,
+  getById,
+  create,
+  update,
+  listParticipants,
+  removeParticipants,
+};

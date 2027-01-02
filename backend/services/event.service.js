@@ -4,6 +4,11 @@ const { HttpError, unwrap } = require('../utils/http.js');
 const PAGE_SIZE = 50;
 const COLUMNS = '*, event_registrations(count)';
 
+const REMOVAL_FAILURES = {
+  EVENT_NOT_FOUND: [404, 'Event not found'],
+  PARTICIPANTS_NOT_FOUND: [409, 'These students are no longer registered for this event'],
+};
+
 const toEvent = ({ event_registrations: registrations, ...event }) => {
   const registered = registrations?.[0]?.count ?? 0;
   return {
@@ -79,4 +84,25 @@ const listParticipants = async (id, page) => {
   };
 };
 
-module.exports = { listAll, listOpen, getById, getPublic, create, update, listParticipants };
+const removeParticipants = async (id, rollNumbers) => {
+  const { data, error } = await supabase.rpc('remove_participants', {
+    p_event_id: id,
+    p_roll_numbers: rollNumbers,
+  });
+  if (!error) return data;
+
+  const failure = REMOVAL_FAILURES[error.message];
+  if (failure) throw new HttpError(...failure);
+  throw error;
+};
+
+module.exports = {
+  listAll,
+  listOpen,
+  getById,
+  getPublic,
+  create,
+  update,
+  listParticipants,
+  removeParticipants,
+};

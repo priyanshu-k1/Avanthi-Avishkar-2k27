@@ -48,7 +48,12 @@ const EventDetail = ({ event, onSaved }) => {
         aria-labelledby="tab-participants"
         hidden={tab !== 'participants'}
       >
-        <ParticipantsTable eventId={event.id} />
+        <ParticipantsTable
+          key={event.id}
+          eventId={event.id}
+          eventName={event.name}
+          onSaved={onSaved}
+        />
       </div>
       <div
         id="panel-allocations"
